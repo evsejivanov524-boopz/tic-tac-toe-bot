@@ -1,16 +1,39 @@
+#!/usr/bin/env python3
+"""
+Telegram Bot for Tic-Tac-Toe Game
+Author: Your Name
+License: MIT
+"""
+
 import logging
 import random
 import asyncio
+import os
+import sys
 from typing import Dict, Optional
 from enum import Enum
+from pathlib import Path
+
+# Пытаемся импортировать dotenv, но не требуем его
+try:
+    from dotenv import load_dotenv
+    # Загружаем .env файл, если он существует
+    env_path = Path('.') / '.env'
+    if env_path.exists():
+        load_dotenv()
+        print("✅ Загружен .env файл")
+    else:
+        print("ℹ️ Файл .env не найден, используем переменные окружения")
+except ImportError:
+    print("ℹ️ python-dotenv не установлен, используем только переменные окружения")
+    pass
+
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import (
     Application,
     CommandHandler,
     CallbackQueryHandler,
     ContextTypes,
-    MessageHandler,
-    filters
 )
 
 # Настройка логирования
@@ -20,8 +43,23 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Токен бота (замените на свой)
-BOT_TOKEN = "8301710137:AAFJ1Tfrvrrw8EPGwkAmsJDXl6gw5QnASdI"
+# Получаем токен из переменных окружения
+BOT_TOKEN = os.environ.get('BOT_TOKEN')
+
+if not BOT_TOKEN:
+    print("\n❌ ОШИБКА: Токен бота не найден!")
+    print("\n🔧 Как исправить:")
+    print("1. Установите переменную окружения:")
+    print("   export BOT_TOKEN=ваш_токен_здесь")
+    print("\n2. Или создайте файл .env в корне проекта:")
+    print("   echo 'BOT_TOKEN=ваш_токен_здесь' > .env")
+    print("   pip install python-dotenv")
+    print("\n3. Или передайте токен при запуске:")
+    print("   BOT_TOKEN=ваш_токен_здесь python bot.py")
+    sys.exit(1)
+
+# Скрываем токен при выводе в лог
+logger.info(f"✅ Бот запускается с токеном: {BOT_TOKEN[:5]}...{BOT_TOKEN[-5:]}")
 
 # Константы для игры
 class Player(Enum):
@@ -618,7 +656,14 @@ def main():
     application.add_handler(CallbackQueryHandler(button_handler))
     
     # Запускаем бота
-    print("Бот запущен...")
+    print(f"\n{'='*50}")
+    print("🚀 Бот для игры в крестики-нолики запущен!")
+    print(f"🤖 Токен: {BOT_TOKEN[:5]}...{BOT_TOKEN[-5:]}")
+    print("📝 Доступные команды:")
+    print("   • /start - информация о боте")
+    print("   • /game - начать игру (только в группах)")
+    print(f"{'='*50}\n")
+    
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 if __name__ == "__main__":
