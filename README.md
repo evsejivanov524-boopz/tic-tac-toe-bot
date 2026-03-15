@@ -30,4 +30,4 @@ Telegram бот для игры в крестики-нолики. Поддерж
 1. **Клонируйте репозиторий**
 ```bash
 git clone https://github.com/yourusername/tic-tac-toe-bot.git
-cd tic-tac-toe-bot
+cd tic-tac-toe-bot"# tictactoe-telegram-bot" 
