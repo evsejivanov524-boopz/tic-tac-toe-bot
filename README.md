@@ -31,3 +31,28 @@ Telegram бот для игры в крестики-нолики. Поддерж
 ```bash
 git clone https://github.com/yourusername/tic-tac-toe-bot.git
 cd tic-tac-toe-bot"# tictactoe-telegram-bot" 
+
+## 🔐 Безопасность
+
+**ВАЖНО**: Никогда не коммитьте файл `.env` в репозиторий! Он уже добавлен в `.gitignore`.
+
+1. Скопируйте `.env.example` в `.env`
+2. Заполните свой токен в `.env`
+3. Никогда не делитесь файлом `.env`
+
+## 🚀 Быстрый старт
+
+```bash
+# Клонировать репозиторий
+git clone https://github.com/yourusername/tic-tac-toe-bot.git
+cd tic-tac-toe-bot
+
+# Создать файл с токеном
+cp .env.example .env
+# Отредактируйте .env и вставьте свой токен
+
+# Установить зависимости
+pip install -r requirements.txt
+
+# Запустить бота
+python bot.py
